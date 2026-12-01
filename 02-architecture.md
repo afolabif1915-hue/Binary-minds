@@ -1,7 +1,7 @@
 # Architecture Decision Record: Lost & Found System (`02-architecture.md`)
 
 ## 1. Shape-of-System Decision and Rationale
-* **Decision:** **Modular Monolith** (a single deployable backend application organized into distinct domain modules: *User/Auth*, *Item Reporting & Listings*, *Search & Matching*, *Claims & Verification*, and *Notifications*).
+* **Decision:** **Modular Monolith** (one app split into clear modules: *User/Auth*, *Item Reporting & Listings*, *Search*, *Verification*, and *Notifications*).
 * **Reason:**
   * **Simplicity & Development Speed:** A single codebase and deployment pipeline let the team move quickly without managing distributed network calls, service discovery, or complex cross-service transactions.
   * **Tightly Coupled Domain Workflows:** Lost-and-found workflows—such as posting a found item, running a match check against lost reports, and updating claim status—require strong consistency that is much easier to guarantee inside one application boundary.
